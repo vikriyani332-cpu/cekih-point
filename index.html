@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#0a1a0a">
+  <meta name="description" content="Score Cekih - Aplikasi Scoring Kartu Premium by Sadewa Corp">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Score Cekih">
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="joker.ico" type="image/x-icon">
+  <link rel="apple-touch-icon" href="joker.png">
+  <title>Score Cekih — Sadewa Corp</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700;900&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- BACKGROUND -->
+<div id="app-bg"></div>
+
+<!-- SUIT OVERLAY -->
+<div id="suit-overlay"></div>
+
+<!-- FIRE OVERLAY -->
+<div id="fire-overlay"></div>
+
+<!-- FLASH OVERLAY -->
+<div id="flash-overlay"></div>
+
+<!-- TOAST -->
+<div id="toast-wrap"></div>
+
+<!-- LOADING SCREEN -->
+<div id="loading-screen">
+  <img src="joker.png" alt="Joker Logo" id="loading-logo" onerror="this.style.display='none'">
+  <div id="loading-title">SCORE CEKIH</div>
+  <div id="loading-sub">by Sadewa Corp</div>
+  <div id="loading-bar-wrap">
+    <div id="loading-bar"></div>
+  </div>
+</div>
+
+<!-- WIN OVERLAY -->
+<div id="win-overlay">
+  <canvas id="win-stars-canvas"></canvas>
+  <img src="joker.png" alt="Joker" class="win-logo" onerror="this.style.display='none'">
+  <div class="win-star">⭐</div>
+  <div class="win-title">BINTANG DIRAIH!</div>
+  <div class="win-name" id="win-player-name"></div>
+  <div style="font-size:20px;margin-top:4px" id="win-stars-count"></div>
+  <button class="btn-next-round" id="next-round-btn">🎮 RONDE BARU</button>
+</div>
+
+<!-- CONFIRM DIALOG -->
+<div id="confirm-dialog">
+  <div class="confirm-box">
+    <div class="confirm-msg" id="confirm-msg">Yakin?</div>
+    <div class="confirm-btns">
+      <button class="confirm-yes" id="confirm-yes">Ya</button>
+      <button class="confirm-no" id="confirm-no">Batal</button>
+    </div>
+  </div>
+</div>
+
+<!-- EDIT NAME MODAL -->
+<div class="modal-overlay" id="edit-name-modal" style="display:none">
+  <div class="modal-box">
+    <div class="modal-title">✏️ EDIT NAMA</div>
+    <div id="edit-name-form"></div>
+    <div class="modal-btns">
+      <button class="modal-btn-confirm" id="confirm-edit-name-btn">✅ SIMPAN</button>
+      <button class="modal-btn-cancel" id="cancel-edit-name-btn">Batal</button>
+    </div>
+  </div>
+</div>
+
+<!-- MAIN APP -->
+<div id="app">
+
+  <!-- HEADER -->
+  <div id="header">
+    <img src="joker.png" alt="Logo" id="header-logo" onerror="this.style.display='none'">
+    <div id="header-title">SCORE CEKIH</div>
+    <div id="header-actions">
+      <button class="btn-icon active" id="bg-sound-btn" title="Background Sound">🔊</button>
+      <button class="btn-icon" id="light-mode-btn" title="Toggle Mode">☀️</button>
+      <button class="btn-icon" id="fullscreen-btn" title="Fullscreen">⛶</button>
+      <button class="btn-icon" id="screenshot-btn" title="Screenshot">📸</button>
+    </div>
+  </div>
+
+  <!-- SETUP SCREEN -->
+  <div id="setup-screen">
+    <div class="setup-logo-wrap">
+      <img src="joker.png" alt="Joker" class="setup-logo" onerror="this.style.display='none'">
+    </div>
+    <div class="setup-title" id="setup-title">SCORE CEKIH</div>
+    <div class="setup-sub">by Sadewa Corp</div>
+
+    <!-- Player Names -->
+    <div class="setup-card">
+      <div class="setup-card-title">🎴 NAMA PEMAIN</div>
+      <div class="input-group">
+        <label class="input-label">Pemain A</label>
+        <input class="input-field" type="text" id="player-name-0" placeholder="Nama Pemain A" maxlength="20">
+      </div>
+      <div class="input-group">
+        <label class="input-label">Pemain B</label>
+        <input class="input-field" type="text" id="player-name-1" placeholder="Nama Pemain B" maxlength="20">
+      </div>
+      <div class="input-group">
+        <label class="input-label">Pemain C</label>
+        <input class="input-field" type="text" id="player-name-2" placeholder="Nama Pemain C" maxlength="20">
+      </div>
+      <div class="input-group">
+        <label class="input-label">Pemain D</label>
+        <input class="input-field" type="text" id="player-name-3" placeholder="Nama Pemain D" maxlength="20">
+      </div>
+    </div>
+
+    <!-- Target -->
+    <div class="setup-card">
+      <div class="setup-card-title">🎯 TARGET KEMENANGAN</div>
+      <div class="target-options">
+        <button class="target-opt" data-val="500">500</button>
+        <button class="target-opt" data-val="750">750</button>
+        <button class="target-opt active" data-val="1000">1000</button>
+        <button class="target-opt" data-val="1500">1500</button>
+      </div>
+      <div class="input-group">
+        <label class="input-label">Custom Target</label>
+        <input class="input-field" type="number" id="target-input" value="1000" min="100" max="9999" placeholder="1000">
+      </div>
+    </div>
+
+    <button class="btn-primary" id="start-game-btn">🎮 MULAI PERMAINAN</button>
+  </div>
+
+  <!-- GAME SCREEN -->
+  <div id="game-screen" style="display:none">
+
+    <!-- Info Bar -->
+    <div class="game-info-bar">
+      <div class="game-info-item">
+        <div class="game-info-label">RONDE</div>
+        <div class="game-info-value" id="info-ronde">1</div>
+      </div>
+      <div class="game-info-item">
+        <div class="game-info-label">PUTERAN</div>
+        <div class="game-info-value" id="info-puteran">0</div>
+      </div>
+      <div class="game-info-item">
+        <div class="game-info-label">TARGET</div>
+        <div class="game-info-value" id="info-target">1000</div>
+      </div>
+    </div>
+
+    <!-- Player Cards -->
+    <div id="players-grid"></div>
+
+    <!-- Bakaran Section -->
+    <div id="bakaran-section">
+      <div class="bakaran-title">🔥 BAKARAN TERDETEKSI</div>
+      <div class="bakaran-candidates" id="bakaran-candidates-list"></div>
+      <div class="bakaran-btns">
+        <button class="btn-bakar" id="confirm-bakar-btn">✅ KONFIRMASI TERBAKAR</button>
+        <button class="btn-extra" id="select-all-bakar-btn" style="max-width:80px">Pilih Semua</button>
+        <button class="btn-bakar-cancel" id="cancel-bakar-btn">Lewati</button>
+      </div>
+    </div>
+
+    <!-- AI Comment -->
+    <div id="ai-section">
+      <div class="ai-label">🤖 AI KOMENTATOR</div>
+      <div id="ai-text"></div>
+    </div>
+
+    <!-- Input Section -->
+    <div id="input-section">
+      <div class="input-section-title">📝 INPUT SKOR PUTERAN</div>
+      <div class="score-inputs" id="score-inputs-wrap"></div>
+      <div class="input-action-row">
+        <button class="btn-save" id="save-puteran-btn">💾 SIMPAN PUTERAN</button>
+        <button class="btn-undo" id="undo-btn">⏪ UNDO</button>
+      </div>
+      <div class="extra-btns">
+        <button class="btn-extra" id="edit-name-btn">✏️ EDIT NAMA</button>
+      </div>
+    </div>
+
+    <!-- Tabs -->
+    <div id="tab-bar">
+      <button class="tab-btn active" data-tab="ranking"><span class="tab-icon">🏆</span>Ranking</button>
+      <button class="tab-btn" data-tab="history"><span class="tab-icon">📜</span>History</button>
+      <button class="tab-btn" data-tab="achievement"><span class="tab-icon">🏅</span>Achievement</button>
+      <button class="tab-btn" data-tab="stats"><span class="tab-icon">📊</span>Statistik</button>
+      <button class="tab-btn" data-tab="archive"><span class="tab-icon">👥</span>Arsip</button>
+      <button class="tab-btn" data-tab="chart"><span class="tab-icon">📈</span>Grafik</button>
+    </div>
+
+    <div id="tab-content">
+      <div class="tab-panel active" id="tab-ranking"></div>
+      <div class="tab-panel" id="tab-history"></div>
+      <div class="tab-panel" id="tab-achievement"></div>
+      <div class="tab-panel" id="tab-stats"></div>
+      <div class="tab-panel" id="tab-archive"></div>
+      <div class="tab-panel" id="tab-chart">
+        <canvas id="chart-canvas"></canvas>
+        <div class="chart-legend" id="chart-legend"></div>
+      </div>
+    </div>
+
+    <!-- Reset Button -->
+    <div id="reset-btn-wrap">
+      <button class="btn-reset" id="reset-btn">🗑 RESET GAME</button>
+    </div>
+
+  </div><!-- /game-screen -->
+
+</div><!-- /app -->
+
+<script src="app.js"></script>
+</body>
+</html>
